@@ -125,6 +125,8 @@ La pareja importa: si la búsqueda anda (hit@5 = 1.00) pero el sistema falla, el
 
 ![Barrido del umbral](../../eval/results/threshold-sweep_bge-m3.png)
 
+> 🎬 **¿No se entiende el gráfico?** Mirá [cómo leerlo, en un minuto y medio](https://youtu.be/3uCBHZ64cJU): cada pregunta es un punto, una barra se desliza y las dos líneas se dibujan solas.
+
 Si las dos curvas se separaran limpias, habría un umbral perfecto. No: hay preguntas con respuesta que puntúan **por debajo** de preguntas sin respuesta.
 
 | Pregunta | Top-1 | ¿Tiene respuesta? |

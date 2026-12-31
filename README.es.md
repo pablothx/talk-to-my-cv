@@ -130,6 +130,8 @@ Y también te mostramos lo que **no** anduvo y por qué: cada lección tiene su 
 
 ![Barrido del umbral de relevancia](eval/results/threshold-sweep_bge-m3.png)
 
+> 🎬 [Cómo leer este gráfico, en un minuto y medio](https://youtu.be/3uCBHZ64cJU)
+
 ## Usalo con tu propio CV
 
 1. Poné tu CV en PDF en la carpeta `kb/`.
