@@ -56,7 +56,7 @@ No hace falta GPU, ni saber machine learning, ni matemática más allá de multi
 
 ## El camino
 
-🎬 **Cada lección tiene su video** (de 4 a 7 minutos), con las mismas piezas y salidas reales. Playlist: _muy pronto en YouTube._ <!-- PLAYLIST: reemplazar por el link de la playlist -->
+🎬 **Cada lección tiene su video** (de 4 a 7 minutos), con las mismas piezas y salidas reales. ▶️ [Ver la serie completa en YouTube](https://www.youtube.com/playlist?list=PLDWKrtxdMWCg), en orden.
 
 Cada lección está escrita de a **piezas cortas**, con ejemplos reales y **preguntas de repaso** al final (con la respuesta escondida, para que pienses antes de mirar).
 
