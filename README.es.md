@@ -4,6 +4,9 @@
 
 ### Acompañame en este camino para aprender RAG: desde cero, en tu compu y gratis.
 
+> 🎬 **Todo el RAG en 3 minutos** (el tour en video): _muy pronto en YouTube._
+<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Todo el RAG en 3 minutos](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 Vas a construir, paso a paso, un chat que responde preguntas sobre un CV, **dice de dónde sacó cada respuesta** y **se niega a inventar** lo que no sabe. Y en el camino vas a entender de verdad cómo funciona RAG, la técnica detrás de casi todos los asistentes de IA que usan datos propios.
 
 - 🆓 **Sin API keys, sin tarjeta, sin cuentas.** Todo corre en tu máquina.
@@ -53,6 +56,8 @@ Es una salida real, sin retocar: el "La equipo" es un error de un modelo chico. 
 No hace falta GPU, ni saber machine learning, ni matemática más allá de multiplicar y sumar.
 
 ## El camino
+
+🎬 **Cada lección tiene su video** (de 4 a 7 minutos), con las mismas piezas y salidas reales. Playlist: _muy pronto en YouTube._ <!-- PLAYLIST: reemplazar por el link de la playlist -->
 
 Cada lección está escrita de a **piezas cortas**, con ejemplos reales y **preguntas de repaso** al final (con la respuesta escondida, para que pienses antes de mirar).
 
@@ -115,12 +120,12 @@ Cada comando corresponde a una lección: si algo te llama la atención, el [cami
 
 ## ¿Funciona de verdad?
 
-No te lo pedimos de palabra: cada cambio se mide con 20 preguntas sobre una persona ficticia, Valentina Ríos ([paso 5](lessons/05-evaluation/README.es.md)). Algunas tienen respuesta, otras hay que rechazarlas, y otras son trampas a propósito.
+No te lo pedimos de palabra: cada cambio se mide con 20 preguntas sobre una persona ficticia, Alexis Koxo ([paso 5](lessons/05-evaluation/README.es.md)). Algunas tienen respuesta, otras hay que rechazarlas, y otras son trampas a propósito.
 
 | Configuración | La sección correcta entre las 5 encontradas | Rechaza (o responde) cuando corresponde | Respuesta correcta |
 |---|---:|---:|---:|
-| Búsqueda por significado | 100% | 88% | 82% |
-| + verificación (paso 7) | 100% | 88% | 82%, y ya no cae en la trampa de JavaScript |
+| Búsqueda por significado | 100% | 88% | 76% |
+| + verificación (paso 7) | 100% | 94% | 82%, y ya no cae en la trampa de JavaScript |
 
 Y también te mostramos lo que **no** anduvo y por qué: cada lección tiene su "lo que nos costó".
 

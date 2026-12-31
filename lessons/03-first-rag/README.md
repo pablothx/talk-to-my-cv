@@ -2,6 +2,9 @@
 
 🇪🇸 [Leer en español](README.es.md)
 
+> 🎬 **This lesson as a video** (5:17, in Spanish for now): _coming soon to YouTube._
+<!-- VIDEO: replace the line above with [![▶️ Step 3 · First RAG (5:17)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 The CV is already cut and stored. Now we add the LLM: we search for the pieces, pass them along with clear rules and ask it to answer. By the end of this step, the chat answers.
 
 ## What you'll learn
@@ -41,9 +44,10 @@ make ask DEBUG=1 Q="What is her tech stack?"
 
 ```
 ── retrieved context ──
-  0.550  skills.md § Languages
-  0.533  skills.md § Data and messaging
-  0.527  skills.md § Cloud
+  ✓ 0.550  skills.md § Languages
+  ✓ 0.548  profile.md § Summary
+  ✓ 0.533  skills.md § Data and messaging
+  ✓ 0.527  skills.md § Cloud
   ...
 ```
 

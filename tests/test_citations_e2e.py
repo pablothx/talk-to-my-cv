@@ -64,7 +64,7 @@ def test_tech_stack_answer_cites_the_skills_file(rag):
 def test_off_topic_question_is_refused_without_calling_the_llm(rag):
     calls_before = rag.chat.calls
 
-    result = rag("What is her favourite football team?")
+    result = rag("What is the capital of France?")
 
     assert result.refused
     assert result.citations == []

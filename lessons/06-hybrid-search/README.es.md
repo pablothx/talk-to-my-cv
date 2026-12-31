@@ -2,6 +2,9 @@
 
 🇬🇧 [Read in English](README.md)
 
+> 🎬 **Esta lección en video** (5:11): _muy pronto en YouTube._
+<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 6 · Búsqueda híbrida (5:11)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 Hasta acá buscábamos solo por significado. En este paso sumamos la búsqueda por **palabras exactas**, la de toda la vida, y probamos combinar las dos. Con la eval del paso 5 vamos a ver si sirve, con números.
 
 ## Qué vas a aprender
@@ -19,7 +22,7 @@ Hasta acá buscábamos solo por significado. En este paso sumamos la búsqueda p
 |---|---|---|
 | Compara | significados | palabras exactas |
 | "trabajé con AWS" vs "I worked with AWS" | muy parecidas | sin palabras en común... salvo "AWS" |
-| "Java" vs "JavaScript" | casi iguales (0.84, paso 1) | palabras distintas |
+| "Experience with Java" vs "…JavaScript" | casi iguales (0.84, paso 1) | palabras distintas |
 | Pregunta en español, CV en inglés | funciona (`bge-m3` es multilingüe) | casi siempre falla |
 
 Cada una es buena donde la otra es mala.
@@ -114,10 +117,10 @@ make eval-all               # todas las combinaciones: ~9 min en CPU
 
 | Store · modo | hit@5 | MRR | refusal accuracy | answer accuracy |
 |---|---:|---:|---:|---:|
-| pgvector · vector | 1.00 | 0.82 | 0.88 | 0.82 |
-| opensearch · vector | 1.00 | 0.82 | 0.88 | 0.82 |
+| pgvector · vector | 1.00 | 0.80 | 0.88 | 0.76 |
+| opensearch · vector | 1.00 | 0.80 | 0.88 | 0.76 |
 | opensearch · keyword | 0.64 | 0.52 | 0.71 | 0.71 |
-| **opensearch · hybrid** | 1.00 | **0.86** | 0.88 | 0.82 |
+| **opensearch · hybrid** | 1.00 | **0.85** | 0.88 | 0.76 |
 | pgvector · hybrid | *skipped* | | | |
 
 Las trampas:
@@ -131,7 +134,7 @@ Las trampas:
 Cuatro cosas para mirar:
 
 1. **pgvector y OpenSearch dan exactamente lo mismo en modo vector.** Es la prueba de que el score coseno es consistente entre stores.
-2. **La híbrida mejora el orden, no los aciertos.** El MRR sube de 0.82 a 0.86. En "How big is the team she leads?", vectores ponía primero `Contact`; la híbrida pone primero `Senior Backend Engineer`, que contiene "team" y "leads".
+2. **La híbrida mejora el orden, no los aciertos.** El MRR sube de 0.80 a 0.85. En "How big is the team she leads?", vectores ponía primero `Contact`; la híbrida pone primero `Senior Backend Engineer`, que contiene "team" y "leads". Pero su coseno es 0.401: no pasa el corte, y el LLM no lo ve.
 3. **La hipótesis de JavaScript era a medias correcta.** BM25 sí sirve: como "JavaScript" no aparece en ningún chunk, **la búsqueda por palabras devuelve cero resultados** y se rechaza sin llamar al LLM. Pero la híbrida **pierde esa señal**, porque su mitad vectorial siempre trae algo. La información útil ("ninguna palabra clave de la pregunta está en el CV") existe, pero la mezcla la tapa. Es un buen candidato para el paso 7.
 4. **Solo por palabras es mucho peor** (0.71), sobre todo en español: "¿Qué idiomas habla?" no comparte ninguna palabra con "Spanish, English, Esperanto". BM25 no traduce.
 

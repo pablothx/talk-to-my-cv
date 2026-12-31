@@ -2,6 +2,9 @@
 
 🇬🇧 [Read in English](README.md)
 
+> 🎬 **Esta lección en video** (4:11): _muy pronto en YouTube._
+<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 1 · Embeddings (4:11)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 Todo RAG empieza acá: convertir texto en números que se puedan comparar. En los [fundamentos](../fundamentals/README.es.md) viste la idea; ahora la tocás con las manos.
 
 ## Qué vas a aprender
@@ -21,7 +24,7 @@ make embed TEXT="hola"
 ```
 model: bge-m3
 dimension: 1024
-first values: [+0.0094, +0.0229, -0.0431, +0.0009, -0.0314, ...]
+first values: [+0.0094, +0.0229, -0.0431, +0.0008, -0.0313, ...]
 ```
 
 Eso es un embedding: **1024 números** que representan el significado de "hola". Ninguno significa nada por sí solo; sirven para compararlos con los de otro texto.
@@ -104,11 +107,12 @@ Salieron de probar con un CV real:
 
 | A | B | Score | Riesgo |
 |---|---|------:|--------|
-| Salesforce | CRM | 0.58 | **Falso rechazo**: la herramienta y su categoría quedan lejos. |
-| Java | JavaScript | 0.84 | **Falso positivo**: nombres parecidos, tecnologías distintas. |
+| Salesforce | CRM | 0.52 | **Falso rechazo**: la herramienta y su categoría quedan lejos. |
+| Java | JavaScript | 0.63 | Palabras sueltas: se parecen, pero no tanto. |
+| Experience with Java | Experience with JavaScript | **0.84** | **Falso positivo**: dentro de una frase de CV, casi gemelas. |
 
 - **Salesforce vs CRM.** Si tu CV dice "Salesforce" y alguien pregunta "¿tiene experiencia con CRMs?", el chat puede rechazar algo que sí sabe. La solución está en cómo escribís el CV: nombrá la herramienta **y su categoría** ("Salesforce (CRM)").
-- **Java vs JavaScript.** Para el embedding son casi lo mismo. Lo retomamos en el paso 6 (búsqueda por palabras exactas) y lo resolvemos en el paso 7.
+- **Java vs JavaScript.** Sueltas dan 0.63, pero en una frase de CV, con el contexto compartido, suben a 0.84: para el embedding son casi lo mismo. Lo retomamos en el paso 6 (búsqueda por palabras exactas) y lo resolvemos en el paso 7.
 
 ---
 
@@ -155,7 +159,7 @@ Con el coseno, más alto = más parecido: 1 es "misma dirección" y 0 "nada que 
 
 <details><summary>Ver respuesta</summary>
 
-Alrededor de 0.84: para el embedding son casi lo mismo. Es una de las trampas que el tutorial persigue hasta el paso 7.
+Alrededor de 0.63. Y si las ponés en una frase de CV ("Experience with Java" contra "Experience with JavaScript"), sube a 0.84: el contexto compartido las hace casi gemelas. Es una de las trampas que el tutorial persigue hasta el paso 7.
 </details>
 
 **2. "Trabajé con AWS" vs "Nunca trabajé con AWS" da 0.75. ¿Qué te dice eso?**

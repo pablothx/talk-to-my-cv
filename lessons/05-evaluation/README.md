@@ -2,6 +2,9 @@
 
 🇪🇸 [Leer en español](README.es.md)
 
+> 🎬 **This lesson as a video** (5:47, in Spanish for now): _coming soon to YouTube._
+<!-- VIDEO: replace the line above with [![▶️ Step 5 · Evaluation (5:47)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 Until now we tested "by hand": three questions, looks like it works. In this step we measure the chat with **numbers**, over 20 questions, and use those numbers to choose the threshold. That's what separates an experiment from a system you can trust.
 
 ## What you'll learn
@@ -25,7 +28,7 @@ An **eval** is a fixed exam: always the same questions, with what's expected fro
 
 ## Piece 2 of 10: the questions
 
-`eval/questions.yaml` has 20 questions about Valentina, 10 in English and 10 in Spanish. There are four types:
+`eval/questions.yaml` has 20 questions about Alexis, 10 in English and 10 in Spanish. There are four types:
 
 | Type | How many | What's expected |
 |------|---------:|-----------------|
@@ -127,24 +130,25 @@ If the two curves separated cleanly, there would be a perfect threshold. They do
 
 | Question | Top-1 | Has an answer? |
 |----------|------:|:--------------:|
-| ¿Trabajó con Azure? | 0.483 | no |
-| ¿Dónde trabaja actualmente y qué rol tiene? | 0.466 | yes |
+| ¿Trabajó con Azure? | 0.505 | no |
+| ¿Dónde trabaja actualmente y qué rol tiene? | 0.475 | yes |
 | ¿Cuánto cobra por mes? | 0.444 | no |
-| How big is the team she leads? | 0.431 | yes |
-| What did she study? | 0.414 | yes |
+| How big is the team she leads? | 0.442 | yes |
+| Is she married, and does she have children? | 0.435 | no |
+| What did she study? | 0.422 | yes |
 
 No number separates the "yes" from the "no".
 
 ## Piece 7 of 10: the best on paper isn't the best
 
-Looking only at the gate, the best threshold is **0.49**: it refuses every unanswerable question, but also 3 that had an answer. We ran the full eval, with the LLM, on both candidates:
+Looking only at the gate, the best threshold is **0.45**: it refuses 5 of the 6 unanswerable questions, but also 2 that had an answer. We ran the full eval, with the LLM, on both candidates:
 
 | Threshold | refusal accuracy | answer accuracy | hit@5 | MRR |
 |---|---:|---:|---:|---:|
-| 0.49 (best "gate only") | 0.82 | 0.76 | 1.00 | 0.82 |
-| **0.42** | **0.88** | **0.82** | 1.00 | 0.82 |
+| 0.45 (best "gate only") | 0.82 | 0.76 | 1.00 | 0.80 |
+| **0.42** | **0.88** | 0.76 | 1.00 | 0.80 |
 
-**0.42 is better,** because the gate isn't the only thing that refuses: at 0.42, "¿Cuánto cobra?" and "¿Trabajó con Azure?" pass the gate, and **the LLM refuses them correctly**. At 0.49, the gate refuses good questions the LLM never gets to see.
+**0.42 is better,** because the gate isn't the only thing that refuses: at 0.42, "¿Cuánto cobra?" and "Is she married…?" pass the gate, and **the LLM refuses them correctly**. At 0.45, the gate refuses good questions the LLM never gets to see.
 
 > **An extra refusal can't be undone; an extra answer can still be refused by the LLM.**
 
@@ -170,7 +174,7 @@ Three nuances:
 
 - **More questions help,** but they don't replace the split: tuning on 500 and reporting on the same 500 is still optimistic, just less so.
 - **The risk grows with every knob.** Here we tuned just one (the threshold). If you also tune the prompt, `k`, the hybrid weights and the chunk size while looking at the same questions, each one adds a bit of "target drawn afterwards".
-- **Not even 500 questions about Valentina calibrate your CV.** Another document has another style and other scores. Calibrating yours takes questions about your CV, and today the eval always runs on the example one (see the FAQ "Can I evaluate with my own CV?"). Meanwhile, try values by hand with `RELEVANCE_THRESHOLD`.
+- **Not even 500 questions about Alexis calibrate your CV.** Another document has another style and other scores. Calibrating yours takes questions about your CV, and today the eval always runs on the example one (see the FAQ "Can I evaluate with my own CV?"). Meanwhile, try values by hand with `RELEVANCE_THRESHOLD`.
 
 ## Piece 10 of 10: where results go
 
@@ -183,7 +187,7 @@ eval/results/2026-11-17_pgvector_vector_bge-m3.json   ← to compare with code
 
 The name gives the date, store, mode and model. That keeps the history: what changed and how much it moved the numbers. The raw output (every full answer) goes to `raw/`, which isn't committed.
 
-The eval always runs against the example CV, in its own Postgres schema (`eval`), whatever your `KB_DIR`: the questions are about Valentina, not about you.
+The eval always runs against the example CV, in its own Postgres schema (`eval`), whatever your `KB_DIR`: the questions are about Alexis, not about you.
 
 | File | What it does |
 |------|--------------|
@@ -199,7 +203,7 @@ The eval always runs against the example CV, in its own Postgres schema (`eval`)
 make check-05
 make eval-sweep                      # 9 s, no LLM
 make eval                            # ~1.5 min with qwen2.5:3b on a CPU
-make eval THRESHOLD=0.49             # another candidate
+make eval THRESHOLD=0.45             # another candidate
 make eval MODE=hybrid                # pgvector doesn't support it: "skipped"
 ```
 
@@ -215,7 +219,7 @@ make eval MODE=hybrid                # pgvector doesn't support it: "skipped"
 
 ## Play with it
 
-1. **Try overfitting yourself.** Write 5 new questions about Valentina in `eval/questions.yaml` (3 answerable and 2 not), without looking at the scores first. Run `make eval-sweep` and `make eval`. Do the threshold and the metrics hold?
+1. **Try overfitting yourself.** Write 5 new questions about Alexis in `eval/questions.yaml` (3 answerable and 2 not), without looking at the scores first. Run `make eval-sweep` and `make eval`. Do the threshold and the metrics hold?
 2. **Fix the CRM trap.** Change "HubSpot" to "HubSpot (CRM)" in `kb.example/experience/northwind-payments.md`, re-ingest and run the eval. Is it cheating? Yes, if you do it looking at the question; no, if it's a general rule for writing CVs ("Tool (category)").
 3. **Try another model.** Change `LLM_MODEL` (for example `qwen2.5:7b`, if your RAM allows) and compare the summaries in `eval/results/`.
 
@@ -226,7 +230,7 @@ make eval MODE=hybrid                # pgvector doesn't support it: "skipped"
 <details>
 <summary><b>Can I evaluate with my own CV?</b></summary>
 
-Today the eval always runs on the example CV, because the questions are about Valentina. For yours, you'd write your own questions file (with sections that exist in your chunks) and point the eval at your `kb/`. It's the best way to calibrate the threshold for your CV.
+Today the eval always runs on the example CV, because the questions are about Alexis. For yours, you'd write your own questions file (with sections that exist in your chunks) and point the eval at your `kb/`. It's the best way to calibrate the threshold for your CV.
 </details>
 
 <details>
@@ -239,7 +243,7 @@ You can, and it's common in the industry ("LLM-as-judge"). But with a 3B model, 
 
 ## ✋ Review
 
-**1. hit@5 = 1.00 and answer accuracy = 0.82. Where are the errors?**
+**1. hit@5 = 1.00 and answer accuracy = 0.76. Where are the errors?**
 
 <details><summary>Show answer</summary>
 
@@ -253,11 +257,11 @@ After the search: the right chunk was always among the 5, so either the gate (re
 (0.5 + 1) / 2 = 0.75.
 </details>
 
-**3. Why did 0.42 win if the sweep said 0.49 was best?**
+**3. Why did 0.42 win if the sweep said 0.45 was best?**
 
 <details><summary>Show answer</summary>
 
-Because the sweep only looks at the gate, and the LLM also refuses. At 0.42 some unanswerable questions get through, but the LLM refuses them correctly; at 0.49 you lose good questions nobody can recover.
+Because the sweep only looks at the gate, and the LLM also refuses. At 0.42 some unanswerable questions get through, but the LLM refuses them correctly; at 0.45 you lose good questions nobody can recover.
 </details>
 
 **4. What's overfitting, in one sentence?**

@@ -1,11 +1,11 @@
 ---
 type: profile
-title: Valentina Ríos
+title: Alexis Koxo
 tags: [backend, payments, cloud]
 ---
-# Valentina Ríos
+# Alexis Koxo
 
-Valentina Ríos is a fictional backend engineer created for the talk-to-my-cv tutorial.
+Alexis Koxo is a fictional backend engineer created for the talk-to-my-cv tutorial.
 She lives in Rosario, Argentina, and works remotely.
 
 ## Summary

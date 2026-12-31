@@ -2,6 +2,9 @@
 
 🇬🇧 [Read in English](README.md)
 
+> 🎬 **Esta lección en video** (5:47): _muy pronto en YouTube._
+<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 5 · Evaluación (5:47)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 Hasta acá probábamos "a mano": tres preguntas, parece que anda. En este paso medimos el chat con **números**, sobre 20 preguntas, y usamos esos números para elegir el umbral. Es lo que separa un experimento de un sistema en el que se puede confiar.
 
 ## Qué vas a aprender
@@ -25,7 +28,7 @@ Una **eval** es un examen fijo: siempre las mismas preguntas, con lo que se espe
 
 ## Pieza 2 de 10: las preguntas
 
-`eval/questions.yaml` tiene 20 preguntas sobre Valentina, 10 en inglés y 10 en español. Hay cuatro tipos:
+`eval/questions.yaml` tiene 20 preguntas sobre Alexis, 10 en inglés y 10 en español. Hay cuatro tipos:
 
 | Tipo | Cuántas | Qué se espera |
 |------|--------:|---------------|
@@ -127,24 +130,25 @@ Si las dos curvas se separaran limpias, habría un umbral perfecto. No: hay preg
 
 | Pregunta | Top-1 | ¿Tiene respuesta? |
 |----------|------:|:-----------------:|
-| ¿Trabajó con Azure? | 0.483 | no |
-| ¿Dónde trabaja actualmente y qué rol tiene? | 0.466 | sí |
+| ¿Trabajó con Azure? | 0.505 | no |
+| ¿Dónde trabaja actualmente y qué rol tiene? | 0.475 | sí |
 | ¿Cuánto cobra por mes? | 0.444 | no |
-| How big is the team she leads? | 0.431 | sí |
-| What did she study? | 0.414 | sí |
+| How big is the team she leads? | 0.442 | sí |
+| Is she married, and does she have children? | 0.435 | no |
+| What did she study? | 0.422 | sí |
 
 Ningún número separa los "sí" de los "no".
 
 ## Pieza 7 de 10: el mejor en los papeles no es el mejor
 
-Mirando solo el corte, el mejor umbral es **0.49**: rechaza todas las preguntas sin respuesta, pero también 3 que sí tenían. Corrimos la eval completa, con el LLM, en los dos candidatos:
+Mirando solo el corte, el mejor umbral es **0.45**: rechaza 5 de las 6 preguntas sin respuesta, pero también 2 que sí tenían. Corrimos la eval completa, con el LLM, en los dos candidatos:
 
 | Umbral | refusal accuracy | answer accuracy | hit@5 | MRR |
 |---|---:|---:|---:|---:|
-| 0.49 (el mejor "solo corte") | 0.82 | 0.76 | 1.00 | 0.82 |
-| **0.42** | **0.88** | **0.82** | 1.00 | 0.82 |
+| 0.45 (el mejor "solo corte") | 0.82 | 0.76 | 1.00 | 0.80 |
+| **0.42** | **0.88** | 0.76 | 1.00 | 0.80 |
 
-**0.42 es mejor,** porque el corte no es el único que rechaza: con 0.42, "¿Cuánto cobra?" y "¿Trabajó con Azure?" pasan el corte, y **el LLM las rechaza bien**. Con 0.49, el corte rechaza preguntas buenas que el LLM nunca llega a ver.
+**0.42 es mejor,** porque el corte no es el único que rechaza: con 0.42, "¿Cuánto cobra?" y "Is she married…?" pasan el corte, y **el LLM las rechaza bien**. Con 0.45, el corte rechaza preguntas buenas que el LLM nunca llega a ver.
 
 > **Un rechazo de más no tiene arreglo; una respuesta de más todavía la puede rechazar el LLM.**
 
@@ -170,7 +174,7 @@ Tres matices:
 
 - **Más preguntas ayudan,** pero no reemplazan la separación: ajustar con 500 y reportar con las mismas 500 sigue siendo optimista, solo que menos.
 - **El riesgo crece con cada perilla.** Acá ajustamos una sola (el umbral). Si además ajustás el prompt, `k`, los pesos del híbrido y el tamaño de chunk mirando las mismas preguntas, cada una suma un poco de "blanco dibujado".
-- **Ni 500 preguntas sobre Valentina calibran tu CV.** Otro documento tiene otro estilo y otros scores. Para calibrar el tuyo hacen falta preguntas sobre tu CV, y hoy la eval corre siempre sobre el de ejemplo (ver la pregunta frecuente "¿Puedo evaluar con mi propio CV?"). Mientras tanto, probá a mano con `RELEVANCE_THRESHOLD`.
+- **Ni 500 preguntas sobre Alexis calibran tu CV.** Otro documento tiene otro estilo y otros scores. Para calibrar el tuyo hacen falta preguntas sobre tu CV, y hoy la eval corre siempre sobre el de ejemplo (ver la pregunta frecuente "¿Puedo evaluar con mi propio CV?"). Mientras tanto, probá a mano con `RELEVANCE_THRESHOLD`.
 
 ## Pieza 10 de 10: dónde quedan los resultados
 
@@ -183,7 +187,7 @@ eval/results/2026-11-17_pgvector_vector_bge-m3.json   ← para comparar con cód
 
 El nombre dice fecha, store, modo y modelo. Así queda la historia: qué cambió y cuánto movió los números. Lo crudo (cada respuesta completa) va a `raw/`, que no se commitea.
 
-La eval siempre corre contra el CV de ejemplo, en su propio esquema de Postgres (`eval`), sin importar tu `KB_DIR`: las preguntas son sobre Valentina, no sobre vos.
+La eval siempre corre contra el CV de ejemplo, en su propio esquema de Postgres (`eval`), sin importar tu `KB_DIR`: las preguntas son sobre Alexis, no sobre vos.
 
 | Archivo | Qué hace |
 |---------|----------|
@@ -199,7 +203,7 @@ La eval siempre corre contra el CV de ejemplo, en su propio esquema de Postgres 
 make check-05
 make eval-sweep                      # 9 s, sin LLM
 make eval                            # ~1.5 min con qwen2.5:3b en CPU
-make eval THRESHOLD=0.49             # otro candidato
+make eval THRESHOLD=0.45             # otro candidato
 make eval MODE=hybrid                # pgvector no lo soporta: sale "skipped"
 ```
 
@@ -215,7 +219,7 @@ make eval MODE=hybrid                # pgvector no lo soporta: sale "skipped"
 
 ## Para jugar
 
-1. **Probá el sobreajuste vos.** Escribí 5 preguntas nuevas sobre Valentina en `eval/questions.yaml` (3 con respuesta y 2 sin), sin mirar los scores antes. Corré `make eval-sweep` y `make eval`. ¿Se sostienen el umbral y las métricas?
+1. **Probá el sobreajuste vos.** Escribí 5 preguntas nuevas sobre Alexis en `eval/questions.yaml` (3 con respuesta y 2 sin), sin mirar los scores antes. Corré `make eval-sweep` y `make eval`. ¿Se sostienen el umbral y las métricas?
 2. **Arreglá la trampa de CRM.** Cambiá "HubSpot" por "HubSpot (CRM)" en `kb.example/experience/northwind-payments.md`, re-ingestá y corré la eval. ¿Es trampa? Sí, si lo hacés mirando la pregunta; no, si es una regla general para escribir CVs ("Herramienta (categoría)").
 3. **Probá con otro modelo.** Cambiá `LLM_MODEL` (por ejemplo `qwen2.5:7b`, si te da la RAM) y compará los resúmenes de `eval/results/`.
 
@@ -226,7 +230,7 @@ make eval MODE=hybrid                # pgvector no lo soporta: sale "skipped"
 <details>
 <summary><b>¿Puedo evaluar con mi propio CV?</b></summary>
 
-Hoy la eval corre siempre sobre el CV de ejemplo, porque las preguntas son sobre Valentina. Para el tuyo, tendrías que escribir tu propio archivo de preguntas (con secciones que existan en tus chunks) y apuntar la eval a tu `kb/`. Es la mejor forma de calibrar el umbral para tu CV.
+Hoy la eval corre siempre sobre el CV de ejemplo, porque las preguntas son sobre Alexis. Para el tuyo, tendrías que escribir tu propio archivo de preguntas (con secciones que existan en tus chunks) y apuntar la eval a tu `kb/`. Es la mejor forma de calibrar el umbral para tu CV.
 </details>
 
 <details>
@@ -239,7 +243,7 @@ Se puede, y en la industria es común ("LLM-as-judge"). Pero con un modelo de 3B
 
 ## ✋ Repaso
 
-**1. hit@5 = 1.00 y answer accuracy = 0.82. ¿Dónde están los errores?**
+**1. hit@5 = 1.00 y answer accuracy = 0.76. ¿Dónde están los errores?**
 
 <details><summary>Ver respuesta</summary>
 
@@ -253,11 +257,11 @@ Después de la búsqueda: el chunk correcto siempre estuvo entre los 5, así que
 (0.5 + 1) / 2 = 0.75.
 </details>
 
-**3. ¿Por qué ganó 0.42 si el barrido decía que el mejor era 0.49?**
+**3. ¿Por qué ganó 0.42 si el barrido decía que el mejor era 0.45?**
 
 <details><summary>Ver respuesta</summary>
 
-Porque el barrido solo mira el corte, y el LLM también rechaza. Con 0.42 pasan algunas preguntas sin respuesta, pero el LLM las rechaza bien; con 0.49 se pierden preguntas buenas que nadie puede recuperar.
+Porque el barrido solo mira el corte, y el LLM también rechaza. Con 0.42 pasan algunas preguntas sin respuesta, pero el LLM las rechaza bien; con 0.45 se pierden preguntas buenas que nadie puede recuperar.
 </details>
 
 **4. ¿Qué es sobreajustar, en una frase?**

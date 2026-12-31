@@ -2,6 +2,9 @@
 
 🇪🇸 [Leer en español](README.es.md)
 
+> 🎬 **This lesson as a video** (6:43, in Spanish for now): _coming soon to YouTube._
+<!-- VIDEO: replace the line above with [![▶️ Fundamentals (6:43)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 This lesson has no code. It covers the ideas you need for everything else to make sense, explained one small piece at a time and from scratch. If you've never touched AI, start here. If you already know what an embedding is, you can skip to [step 0](../00-setup/README.md).
 
 Time: about 30 minutes.
@@ -19,7 +22,7 @@ Time: about 30 minutes.
 
 An LLM (ChatGPT, Claude, the `qwen2.5:3b` we use here) learned by reading the internet. It knows a lot about the world, but **nothing about you**.
 
-If you ask it "which companies has Valentina Ríos worked at?", one of two things happens:
+If you ask it "which companies has Alexis Koxo worked at?", one of two things happens:
 
 - it says it doesn't know, or
 - it **makes up** an answer that sounds perfect.
@@ -97,7 +100,7 @@ It's like an open-book exam, with the right page already bookmarked.
 
 ## Piece 6 of 12: chunks
 
-Before we can search, we cut the CV into pieces. Each piece is called a **chunk**. This tutorial's example CV (Valentina Ríos, a fictional person) becomes 19 chunks:
+Before we can search, we cut the CV into pieces. Each piece is called a **chunk**. This tutorial's example CV (Alexis Koxo, a fictional person) becomes 19 chunks:
 
 ```
 profile.md                       § Summary
@@ -177,7 +180,7 @@ This project has **two models**, and each does one job:
 | Model | What it does | In | Out |
 |---|---|---|---|
 | `bge-m3` | Turns text into numbers | "worked with AWS" | 1024 numbers |
-| `qwen2.5:3b` | Writes the answer | question + chunks | "Valentina worked with AWS at..." |
+| `qwen2.5:3b` | Writes the answer | question + chunks | "Alexis worked with AWS at..." |
 
 The first can't write; the second can't search. Both run in **Ollama**, a program that serves models on your machine.
 
@@ -193,7 +196,7 @@ When you ask a question:
 2. The cosine is computed against **every** stored chunk.
 3. They're sorted from highest to lowest, and the **top 5** are kept.
 
-This is real, against Valentina's CV:
+This is real, against Alexis's CV:
 
 ```
 How much did Project Lumen speed up reconciliation?
@@ -201,14 +204,14 @@ How much did Project Lumen speed up reconciliation?
   0.33  experience/northwind-payments.md § Senior Backend Engineer
   0.32  experience/brightcart.md § Backend Developer > Hackathon
   0.30  experience/brightcart.md § Backend Developer > Database work
-  0.27  profile.md § Summary
+  0.30  profile.md § Summary
 
 ¿Sabe cocinar empanadas?  (Can she cook empanadas?)
   0.39  skills.md § Languages
-  0.38  profile.md § Languages
   0.37  skills.md § Cloud
+  0.36  profile.md § Languages
   0.34  skills.md § Data and messaging
-  0.33  profile.md § Summary
+  0.32  experience/northwind-payments.md § Senior Backend Engineer
 ```
 
 Three things to notice:

@@ -2,6 +2,9 @@
 
 🇪🇸 [Leer en español](README.es.md)
 
+> 🎬 **This lesson as a video** (5:06, in Spanish for now): _coming soon to YouTube._
+<!-- VIDEO: replace the line above with [![▶️ Step 7 · LangGraph and verification (5:06)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 The chat still falls for the JavaScript trap: it answers "No" with citations, when the CV says nothing. In this step we add a **check** before answering, and rewrite the flow as a **graph**. Here, for the first time, a framework comes in: LangGraph.
 
 ## What you'll learn
@@ -140,12 +143,12 @@ The same 20 questions, threshold 0.42:
 
 | Store · mode | Engine | hit@5 | MRR | refusal acc. | answer acc. | Time |
 |---|---|---:|---:|---:|---:|---:|
-| pgvector · vector | pipeline | 1.00 | 0.82 | 0.88 | 0.82 | ~1:30 |
-| pgvector · vector | **graph** | 1.00 | 0.82 | 0.88 | 0.82 | 1:35 |
-| opensearch · hybrid | pipeline | 1.00 | 0.86 | 0.88 | 0.82 | — |
-| opensearch · hybrid | **graph** | 1.00 | 0.86 | 0.88 | 0.82 | 2:02 |
+| pgvector · vector | pipeline | 1.00 | 0.80 | 0.88 | 0.76 | ~1:30 |
+| pgvector · vector | **graph** | 1.00 | 0.80 | **0.94** | **0.82** | 1:35 |
+| opensearch · hybrid | pipeline | 1.00 | 0.85 | 0.88 | 0.76 | — |
+| opensearch · hybrid | **graph** | 1.00 | **0.91** | **0.94** | **0.82** | 2:02 |
 | opensearch · keyword | pipeline | 0.64 | 0.52 | 0.71 | 0.71 | — |
-| opensearch · keyword | **graph** | **0.82** | **0.77** | **0.82** | **0.76** | 1:55 |
+| opensearch · keyword | **graph** | **0.82** | **0.77** | **0.76** | 0.71 | 1:55 |
 
 The traps:
 
@@ -159,13 +162,13 @@ What to look at:
 
 1. **JavaScript is fixed in every store and mode.** The extractor pulls `JavaScript`, the code doesn't find it and refuses.
 2. **Azure is now refused by a rule, not by luck.** Before, the LLM refused it when it felt like it; now the code does, always the same way.
-3. **The scored questions' metrics don't change.** The ones that fail, fail for other reasons: in `degree` the chunk with the answer doesn't pass the gate (0.41); in `team-size` the only chunk that passes is `Contact`; `talk` translates the talk's title (step 5). **Verifying can't add what search didn't bring.**
+3. **The metrics improve: it refuses correctly 94% of the time (88% before) and answers correctly 82% (76% before).** Azure passes the gate (0.51) and the pipeline answered it wrong; the graph refuses it. The ones that still fail, fail for other reasons: in `team-size` the only chunk that passes the gate is `Contact`; `degree` doesn't bring "Systems Engineering"; `talk` translates the talk's title (step 5). **Verifying can't add what search didn't bring.**
 4. **Rewriting rescues keyword search:** hit@5 goes from 0.64 to 0.82, because Spanish questions reach BM25 in English.
 5. **It's cheap.** Extracting a name produces very few words: the graph takes almost the same time as the pipeline.
 
 **CRM is still unfixed,** and now it's refused on purpose: the extractor pulls `CRM` and the CV never names it. The fix is still "HubSpot (CRM)".
 
-**The ≥ 0.9 target is still missed (0.88).** The two remaining errors are extra refusals, and in both the right chunk doesn't reach the threshold. Lowering the threshold now is tempting, but it would be calibrated on the same 20 questions.
+**The ≥ 0.9 target is now met (0.94),** with the usual caveat: it was measured on the same 20 questions the threshold was calibrated on (step 5). The remaining refusal error is an extra one: in `team-size` the right chunk doesn't reach the threshold. Lowering it now is tempting, but it would be calibrated on the same 20 questions.
 
 ## Play with it
 

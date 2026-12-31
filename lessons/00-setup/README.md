@@ -2,6 +2,9 @@
 
 🇪🇸 [Leer en español](README.es.md)
 
+> 🎬 **This lesson as a video** (4:29, in Spanish for now): _coming soon to YouTube._
+<!-- VIDEO: replace the line above with [![▶️ Step 0 · Setup (4:29)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 Before writing a single line of RAG, we get the machine ready and check with one command that everything is in place. If you haven't read the [fundamentals](../fundamentals/README.md), start there.
 
 ## What you'll learn

@@ -2,6 +2,9 @@
 
 🇬🇧 [Read in English](README.md)
 
+> 🎬 **Esta lección en video** (4:43): _muy pronto en YouTube._
+<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 4 · Citas y umbral (4:43)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 El chat ya responde. Ahora hacemos dos cosas: que cada respuesta diga **de dónde salió**, y que, si no hay nada relevante, rechace **sin siquiera llamar al LLM**.
 
 ## Qué vas a aprender
@@ -60,7 +63,7 @@ embedding_models:
     relevance_threshold: 0.42
 ```
 
-En este paso arrancamos con **0.45**, a ojo: las preguntas con respuesta del paso 2 daban entre 0.51 y 0.65, y la del fútbol, 0.41. El paso 5 lo calibró con datos y quedó en **0.42**.
+En este paso arrancamos con **0.45**, a ojo: las preguntas con respuesta del paso 2 daban entre 0.51 y 0.65, y la del fútbol, 0.43. El paso 5 lo calibró con datos y quedó en **0.42**.
 
 Para probar otro valor sin editar el archivo:
 
@@ -90,12 +93,12 @@ make ask DEBUG=1 Q="¿Usó Kubernetes?"
 ```
 
 ```
-── retrieved (threshold 0.45; ✓ = sent to the LLM) ──
-  ✓ 0.514  experience/northwind-payments.md § Senior Backend Engineer > Infrastructure
-    0.431  profile.md § Summary
+── retrieved (threshold 0.42; ✓ = sent to the LLM) ──
+  ✓ 0.513  experience/northwind-payments.md § Senior Backend Engineer > Infrastructure
+  ✓ 0.446  profile.md § Summary
     ...
-── answer (10.4s, LLM called) ──
-No, nunca ha utilizado Kubernetes en producción. [...]
+── answer (3.4s, LLM called) ──
+No, la información no menciona que usó Kubernetes. La información específica indica que la equipo evaluó EKS en 2022 [...]
 
 Sources:
   - experience/northwind-payments.md § Senior Backend Engineer > Infrastructure
@@ -121,7 +124,7 @@ make check-04
 Comprueba:
 - la pregunta de Lumen cita `Project Lumen`;
 - la pregunta de stack cita `skills.md`;
-- la del fútbol se rechaza **sin llamar al LLM**, comprobado con un **espía** (un envoltorio sobre el modelo real que anota si lo llamaron);
+- una pregunta fuera de tema ("What is the capital of France?") se rechaza **sin llamar al LLM**, comprobado con un **espía** (un envoltorio sobre el modelo real que anota si lo llamaron);
 - una pregunta en español recibe respuesta en español.
 
 ### Lo que nos costó: el idioma, y un LLM que no es determinístico
@@ -148,13 +151,13 @@ Un modelo chico tiende a contestar en el idioma del contexto, y nuestro contexto
 1. **La trampa de JavaScript, ahora con citas.** Probá `make ask DEBUG=1 Q="Has she worked with JavaScript?"`:
 
    ```
-   ── retrieved (threshold 0.45; ✓ = sent to the LLM) ──
-     ✓ 0.499  profile.md § Summary
+   ── retrieved (threshold 0.42; ✓ = sent to the LLM) ──
+     ✓ 0.520  profile.md § Summary
      ✓ 0.492  experience/brightcart.md § Backend Developer
-     ✓ 0.469  profile.md § Valentina Ríos
+     ✓ 0.473  profile.md § Contact
+     ✓ 0.471  profile.md § Alexis Koxo
      ✓ 0.456  experience/northwind-payments.md § Senior Backend Engineer > Infrastructure
-       0.449  profile.md § Contact
-   ── answer (3.3s, LLM called) ──
+   ── answer (0.5s, LLM called) ──
    No
 
    Sources:
@@ -162,11 +165,11 @@ Un modelo chico tiende a contestar en el idioma del contexto, y nuestro contexto
      ...
    ```
 
-   Es peor que en el paso 3: la alucinación ("No", cuando el CV no dice nada de JavaScript) ahora **viene con 4 fuentes** y parece respaldada.
+   Es peor que en el paso 3: la alucinación ("No", cuando el CV no dice nada de JavaScript) ahora **viene con 5 fuentes** y parece respaldada.
 
-   > **Una cita no es una garantía.** Citamos lo que el LLM **leyó**. Eso no prueba lo que el LLM **afirma**: ninguno de esos 4 chunks dice que no haya usado JavaScript. Una cita te dice dónde mirar, no que la respuesta sea verdad.
+   > **Una cita no es una garantía.** Citamos lo que el LLM **leyó**. Eso no prueba lo que el LLM **afirma**: ninguno de esos 5 chunks dice que no haya usado JavaScript. Una cita te dice dónde mirar, no que la respuesta sea verdad.
 
-2. **Mové el umbral.** Probá la de JavaScript con `RELEVANCE_THRESHOLD=0.5` (rechaza sin llamar al LLM) y después "¿Usó Kubernetes?" con `RELEVANCE_THRESHOLD=0.52` (también rechaza, y esa sí tenía respuesta). Ese es el dilema que el paso 5 resuelve con datos.
+2. **Mové el umbral.** Probá la de JavaScript con `RELEVANCE_THRESHOLD=0.53` (rechaza sin llamar al LLM) y después "¿Usó Kubernetes?" con `RELEVANCE_THRESHOLD=0.52` (también rechaza, y esa sí tenía respuesta). Ese es el dilema que el paso 5 resuelve con datos.
 
 3. **Probá el detector de idioma.** Preguntá una sola palabra fuera de tema, como "Pizza?". No pasa el corte, el detector no sabe el idioma, y el rechazo sale en los dos. Después probá "Netflix?": pasa el corte por poco (0.474, contra "Data and messaging"), así que llama al LLM, que rechaza solo y en inglés. Una palabra de tecnología se parece al CV aunque no tenga nada que ver.
 
@@ -185,7 +188,7 @@ No a ojo: se mide. Armás preguntas, anotás cuáles tienen respuesta y cuáles 
 
 El corte solo deja de servir, por dos razones:
 
-1. **Siempre hay algo parecido.** Si preguntás "¿Valentina sabe cocinar?", entre un millón de CVs hay un cocinero con un chunk de 0.80. Pasa el corte, pero es de otra persona. Hay que **filtrar por persona primero** (con la metadata) y recién después buscar y cortar.
+1. **Siempre hay algo parecido.** Si preguntás "¿Alexis sabe cocinar?", entre un millón de CVs hay un cocinero con un chunk de 0.80. Pasa el corte, pero es de otra persona. Hay que **filtrar por persona primero** (con la metadata) y recién después buscar y cortar.
 2. **Un solo número no sirve para todos.** CVs de rubros distintos dan scores distintos.
 
 En la industria se suman umbrales por tipo de documento, un **reranker** (un segundo modelo, más lento y preciso, que relee los mejores 20 o 50 y da un score más confiable) y verificaciones antes de responder (paso 7). El umbral solo funciona bien para un documento chico y homogéneo, como un CV.
@@ -220,7 +223,7 @@ No. Las citas dicen qué leyó el LLM, no que lo que afirma esté en esos chunks
 
 <details><summary>Ver respuesta</summary>
 
-Rechaza sin llamar al LLM, porque el mejor chunk da 0.514. Pero esa pregunta tenía respuesta ("no en producción"). Subir el umbral rechaza basura, pero también preguntas buenas.
+Rechaza sin llamar al LLM, porque el mejor chunk da 0.513. Pero esa pregunta tenía respuesta ("no en producción"). Subir el umbral rechaza basura, pero también preguntas buenas.
 </details>
 
 **5. Misma pregunta, `temperature=0`, semilla fija: una vez en inglés y otra en español. ¿Es un bug?**

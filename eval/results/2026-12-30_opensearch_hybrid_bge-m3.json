@@ -1,0 +1,19 @@
+{
+  "name": "2026-12-30_opensearch_hybrid_bge-m3",
+  "store": "opensearch",
+  "mode": "hybrid",
+  "embed_model": "bge-m3",
+  "chat_model": "qwen2.5:3b",
+  "threshold": 0.42,
+  "k": 5,
+  "skipped": null,
+  "metrics": {
+    "questions": 17,
+    "hit@5": 1.0,
+    "mrr": 0.8484848484848485,
+    "refusal_accuracy": 0.8823529411764706,
+    "answer_accuracy": 0.7647058823529411,
+    "hallucinated_no": 2,
+    "language_ok": 1.0
+  }
+}

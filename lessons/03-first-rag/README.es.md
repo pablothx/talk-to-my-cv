@@ -2,6 +2,9 @@
 
 🇬🇧 [Read in English](README.md)
 
+> 🎬 **Esta lección en video** (5:17): _muy pronto en YouTube._
+<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 3 · Primer RAG (5:17)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 Ya tenemos el CV cortado y guardado. Ahora sumamos el LLM: buscamos los pedazos, se los pasamos con reglas claras y le pedimos que responda. Al final de este paso, el chat ya contesta.
 
 ## Qué vas a aprender
@@ -41,9 +44,10 @@ make ask DEBUG=1 Q="What is her tech stack?"
 
 ```
 ── retrieved context ──
-  0.550  skills.md § Languages
-  0.533  skills.md § Data and messaging
-  0.527  skills.md § Cloud
+  ✓ 0.550  skills.md § Languages
+  ✓ 0.548  profile.md § Summary
+  ✓ 0.533  skills.md § Data and messaging
+  ✓ 0.527  skills.md § Cloud
   ...
 ```
 

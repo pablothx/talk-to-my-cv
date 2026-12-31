@@ -4,6 +4,9 @@
 
 ### Join me on this journey to learn RAG: from scratch, on your own computer, for free.
 
+> 🎬 **The whole RAG in 3 minutes** (the tour as a video, in Spanish for now): _coming soon to YouTube._
+<!-- VIDEO: replace the line above with [![▶️ The whole RAG in 3 minutes](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 Step by step, you'll build a chat that answers questions about a CV, **says where each answer came from** and **refuses to make up** what it doesn't know. Along the way you'll really understand how RAG works, the technique behind almost every AI assistant that uses its own data.
 
 - 🆓 **No API keys, no credit card, no accounts.** Everything runs on your machine.
@@ -53,6 +56,8 @@ This is real, unedited output: "La equipo" is a small model's grammar slip. And 
 No GPU needed, no machine learning background, no math beyond multiplying and adding.
 
 ## The journey
+
+🎬 **Every lesson has its video** (4 to 7 minutes, in Spanish for now), with the same pieces and real output. Playlist: _coming soon to YouTube._ <!-- PLAYLIST: replace with the playlist link -->
 
 Each lesson is written in **short pieces**, with real examples and **review questions** at the end (with hidden answers, so you think before you look).
 
@@ -115,12 +120,12 @@ First time with AI? Start with the [**fundamentals**](lessons/fundamentals/READM
 
 ## Does it really work?
 
-Don't take our word for it: every change is measured with 20 questions about a fictional person, Valentina Ríos ([step 5](lessons/05-evaluation/README.md)). Some have an answer, some must be refused, and some are deliberate traps.
+Don't take our word for it: every change is measured with 20 questions about a fictional person, Alexis Koxo ([step 5](lessons/05-evaluation/README.md)). Some have an answer, some must be refused, and some are deliberate traps.
 
 | Setup | Right section among the 5 found | Refuses (or answers) when it should | Correct answer |
 |---|---:|---:|---:|
-| Search by meaning | 100% | 88% | 82% |
-| + verification (step 7) | 100% | 88% | 82%, and no longer falls for the JavaScript trap |
+| Search by meaning | 100% | 88% | 76% |
+| + verification (step 7) | 100% | 94% | 82%, and no longer falls for the JavaScript trap |
 
 We also show you what **didn't** work and why: every lesson has its "what was hard".
 

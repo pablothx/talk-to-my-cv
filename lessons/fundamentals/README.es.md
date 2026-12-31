@@ -2,6 +2,9 @@
 
 🇬🇧 [Read in English](README.md)
 
+> 🎬 **Esta lección en video** (6:43): _muy pronto en YouTube._
+<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Fundamentos (6:43)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 Esta lección no tiene código. Son las ideas que necesitás para que todo lo demás tenga sentido, explicadas de a una pieza por vez y desde cero. Si nunca tocaste IA, empezá acá. Si ya sabés qué es un embedding, podés saltar al [paso 0](../00-setup/README.es.md).
 
 Tiempo: unos 30 minutos.
@@ -19,7 +22,7 @@ Tiempo: unos 30 minutos.
 
 Un LLM (ChatGPT, Claude, el `qwen2.5:3b` que usamos acá) aprendió leyendo internet. Sabe mucho del mundo, pero **no sabe nada de vos**.
 
-Si le preguntás "¿en qué empresas trabajó Valentina Ríos?", pueden pasar dos cosas:
+Si le preguntás "¿en qué empresas trabajó Alexis Koxo?", pueden pasar dos cosas:
 
 - te dice que no sabe, o
 - **inventa** una respuesta que suena perfecta.
@@ -97,7 +100,7 @@ Es como darle a alguien un examen a libro abierto, pero con la página ya marcad
 
 ## Pieza 6 de 12: los chunks
 
-Antes de poder buscar, cortamos el CV en pedazos. A cada pedazo se lo llama **chunk**. El CV de ejemplo de este tutorial (Valentina Ríos, una persona ficticia) queda en 19 chunks:
+Antes de poder buscar, cortamos el CV en pedazos. A cada pedazo se lo llama **chunk**. El CV de ejemplo de este tutorial (Alexis Koxo, una persona ficticia) queda en 19 chunks:
 
 ```
 profile.md                       § Summary
@@ -177,7 +180,7 @@ En este proyecto hay **dos modelos**, y cada uno hace una sola cosa:
 | Modelo | Qué hace | Entra | Sale |
 |---|---|---|---|
 | `bge-m3` | Convierte texto en números | "trabajó con AWS" | 1024 números |
-| `qwen2.5:3b` | Escribe la respuesta | pregunta + chunks | "Valentina trabajó con AWS en..." |
+| `qwen2.5:3b` | Escribe la respuesta | pregunta + chunks | "Alexis trabajó con AWS en..." |
 
 El primero no sabe escribir; el segundo no sabe buscar. Los dos corren en **Ollama**, un programa que sirve modelos en tu máquina.
 
@@ -193,7 +196,7 @@ Cuando hacés una pregunta:
 2. Se calcula el coseno contra **cada** chunk guardado.
 3. Se ordenan de mayor a menor y se quedan los **5 primeros** (el *top-5*).
 
-Esto es real, contra el CV de Valentina:
+Esto es real, contra el CV de Alexis:
 
 ```
 How much did Project Lumen speed up reconciliation?
@@ -201,14 +204,14 @@ How much did Project Lumen speed up reconciliation?
   0.33  experience/northwind-payments.md § Senior Backend Engineer
   0.32  experience/brightcart.md § Backend Developer > Hackathon
   0.30  experience/brightcart.md § Backend Developer > Database work
-  0.27  profile.md § Summary
+  0.30  profile.md § Summary
 
 ¿Sabe cocinar empanadas?
   0.39  skills.md § Languages
-  0.38  profile.md § Languages
   0.37  skills.md § Cloud
+  0.36  profile.md § Languages
   0.34  skills.md § Data and messaging
-  0.33  profile.md § Summary
+  0.32  experience/northwind-payments.md § Senior Backend Engineer
 ```
 
 Tres cosas para mirar:

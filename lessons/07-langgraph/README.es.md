@@ -2,6 +2,9 @@
 
 🇬🇧 [Read in English](README.md)
 
+> 🎬 **Esta lección en video** (5:06): _muy pronto en YouTube._
+<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 7 · LangGraph y verificación (5:06)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 El chat todavía cae en la trampa de JavaScript: responde "No" con citas, cuando el CV no dice nada. En este paso agregamos una **verificación** antes de responder, y reescribimos el flujo como un **grafo**. Acá entra, por primera vez, un framework: LangGraph.
 
 ## Qué vas a aprender
@@ -140,12 +143,12 @@ Las mismas 20 preguntas, umbral 0.42:
 
 | Store · modo | Motor | hit@5 | MRR | refusal acc. | answer acc. | Tiempo |
 |---|---|---:|---:|---:|---:|---:|
-| pgvector · vector | pipeline | 1.00 | 0.82 | 0.88 | 0.82 | ~1:30 |
-| pgvector · vector | **graph** | 1.00 | 0.82 | 0.88 | 0.82 | 1:35 |
-| opensearch · hybrid | pipeline | 1.00 | 0.86 | 0.88 | 0.82 | — |
-| opensearch · hybrid | **graph** | 1.00 | 0.86 | 0.88 | 0.82 | 2:02 |
+| pgvector · vector | pipeline | 1.00 | 0.80 | 0.88 | 0.76 | ~1:30 |
+| pgvector · vector | **graph** | 1.00 | 0.80 | **0.94** | **0.82** | 1:35 |
+| opensearch · hybrid | pipeline | 1.00 | 0.85 | 0.88 | 0.76 | — |
+| opensearch · hybrid | **graph** | 1.00 | **0.91** | **0.94** | **0.82** | 2:02 |
 | opensearch · keyword | pipeline | 0.64 | 0.52 | 0.71 | 0.71 | — |
-| opensearch · keyword | **graph** | **0.82** | **0.77** | **0.82** | **0.76** | 1:55 |
+| opensearch · keyword | **graph** | **0.82** | **0.77** | **0.76** | 0.71 | 1:55 |
 
 Las trampas:
 
@@ -159,13 +162,13 @@ Lo que hay que mirar:
 
 1. **JavaScript se arregla en todos los stores y modos.** El extractor saca `JavaScript`, el código no lo encuentra y rechaza.
 2. **Azure ahora se rechaza por una regla, no por suerte.** Antes lo rechazaba el LLM cuando quería; ahora el código, siempre igual.
-3. **Las métricas de las preguntas puntuadas no cambian.** Las que fallan, fallan por otra cosa: en `degree` el chunk con la respuesta no pasa el corte (0.41); en `team-size` el único chunk que lo pasa es `Contact`; `talk` traduce el título de la charla (paso 5). **Verificar no puede agregar lo que la búsqueda no trajo.**
+3. **Las métricas mejoran: rechaza bien el 94% (antes 88%) y responde bien el 82% (antes 76%).** Azure pasa el corte (0.51) y el pipeline lo respondía mal; el grafo lo rechaza. Las que siguen fallando, fallan por otra cosa: en `team-size` el único chunk que pasa el corte es `Contact`; `degree` no trae "Systems Engineering"; `talk` traduce el título de la charla (paso 5). **Verificar no puede agregar lo que la búsqueda no trajo.**
 4. **Reformular salva a la búsqueda por palabras:** hit@5 pasa de 0.64 a 0.82, porque las preguntas en español llegan a BM25 en inglés.
 5. **Cuesta poco.** Extraer un nombre genera muy pocas palabras: el grafo tarda casi lo mismo que el pipeline.
 
 **CRM sigue sin arreglo,** y ahora se rechaza a propósito: el extractor saca `CRM` y el CV nunca lo nombra. La solución sigue siendo "HubSpot (CRM)".
 
-**El objetivo de ≥ 0.9 sigue sin cumplirse (0.88).** Los dos errores que quedan son rechazos de más, en los dos el chunk correcto no llega al umbral. Bajar el umbral ahora es tentador, pero se calibraría con las mismas 20 preguntas.
+**El objetivo de ≥ 0.9 ahora se cumple (0.94),** con el cuidado de siempre: se midió con las mismas 20 preguntas con las que se calibró el umbral (paso 5). El error de rechazo que queda es de más: en `team-size` el chunk correcto no llega al umbral. Bajarlo ahora es tentador, pero se calibraría con las mismas 20 preguntas.
 
 ## Para jugar
 

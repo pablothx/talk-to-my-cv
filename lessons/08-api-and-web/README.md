@@ -2,6 +2,9 @@
 
 🇪🇸 [Leer en español](README.es.md)
 
+> 🎬 **This lesson as a video** (4:51, in Spanish for now): _coming soon to YouTube._
+<!-- VIDEO: replace the line above with [![▶️ Step 8 · API and web page (4:51)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 Until now the chat lived in the terminal. In this step we turn it into an **HTTP API** and a **web page**, and put it in a container. With that, any other program (a Slack bot, your personal site) can use it.
 
 ## What you'll learn

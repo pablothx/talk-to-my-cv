@@ -2,6 +2,9 @@
 
 🇪🇸 [Leer en español](README.es.md)
 
+> 🎬 **This lesson as a video** (5:11, in Spanish for now): _coming soon to YouTube._
+<!-- VIDEO: replace the line above with [![▶️ Step 6 · Hybrid search (5:11)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 Until now we searched only by meaning. In this step we add the classic **exact-word** search and try combining the two. With step 5's eval we'll see, with numbers, whether it helps.
 
 ## What you'll learn
@@ -19,7 +22,7 @@ Until now we searched only by meaning. In this step we add the classic **exact-w
 |---|---|---|
 | Compares | meanings | exact words |
 | "trabajé con AWS" vs "I worked with AWS" | very similar | no words in common... except "AWS" |
-| "Java" vs "JavaScript" | almost the same (0.84, step 1) | different words |
+| "Experience with Java" vs "…JavaScript" | almost the same (0.84, step 1) | different words |
 | Question in Spanish, CV in English | works (`bge-m3` is multilingual) | almost always fails |
 
 Each one is good where the other is bad.
@@ -114,10 +117,10 @@ make eval-all               # every combination: ~9 min on a CPU
 
 | Store · mode | hit@5 | MRR | refusal accuracy | answer accuracy |
 |---|---:|---:|---:|---:|
-| pgvector · vector | 1.00 | 0.82 | 0.88 | 0.82 |
-| opensearch · vector | 1.00 | 0.82 | 0.88 | 0.82 |
+| pgvector · vector | 1.00 | 0.80 | 0.88 | 0.76 |
+| opensearch · vector | 1.00 | 0.80 | 0.88 | 0.76 |
 | opensearch · keyword | 0.64 | 0.52 | 0.71 | 0.71 |
-| **opensearch · hybrid** | 1.00 | **0.86** | 0.88 | 0.82 |
+| **opensearch · hybrid** | 1.00 | **0.85** | 0.88 | 0.76 |
 | pgvector · hybrid | *skipped* | | | |
 
 The traps:
@@ -131,7 +134,7 @@ The traps:
 Four things to notice:
 
 1. **pgvector and OpenSearch give exactly the same results in vector mode.** That's the proof the cosine score is consistent across stores.
-2. **Hybrid improves the order, not the hits.** MRR goes from 0.82 to 0.86. For "How big is the team she leads?", vectors put `Contact` first; hybrid puts `Senior Backend Engineer` first, which contains "team" and "leads".
+2. **Hybrid improves the order, not the hits.** MRR goes from 0.80 to 0.85. For "How big is the team she leads?", vectors put `Contact` first; hybrid puts `Senior Backend Engineer` first, which contains "team" and "leads". But its cosine is 0.401: it doesn't pass the gate, and the LLM never sees it.
 3. **The JavaScript hypothesis was half right.** BM25 does help: since "JavaScript" isn't in any chunk, **keyword search returns zero results** and it refuses without calling the LLM. But hybrid **loses that signal**, because its vector half always brings something back. The useful information ("none of the question's keywords is in the CV") exists, but the mix hides it. A good candidate for step 7.
 4. **Keyword-only is much worse** (0.71), especially in Spanish: "¿Qué idiomas habla?" shares no words with "Spanish, English, Esperanto". BM25 doesn't translate.
 

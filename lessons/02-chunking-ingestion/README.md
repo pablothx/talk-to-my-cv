@@ -2,6 +2,9 @@
 
 🇪🇸 [Leer en español](README.es.md)
 
+> 🎬 **This lesson as a video** (5:28, in Spanish for now): _coming soon to YouTube._
+<!-- VIDEO: replace the line above with [![▶️ Step 2 · Chunking and ingestion (5:28)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 In this step we turn the CV into database rows: each row is a piece with its text, its origin and its embedding. This is **ingestion**, and it runs once (and again whenever the CV changes).
 
 ## What you'll learn
@@ -20,7 +23,7 @@ If you embed a whole CV into a single vector, that vector is about "a bit of eve
 
 ## Piece 2 of 10: the example CV
 
-`kb.example/` is the CV of **Valentina Ríos**, a fictional person. It's 6 Markdown files:
+`kb.example/` is the CV of **Alexis Koxo**, a fictional person. It's 6 Markdown files:
 
 ```
 kb.example/
@@ -43,7 +46,7 @@ We cut **by Markdown headings**, which is how a person already organized their C
 - if the H2 has `###` (H3) inside, each H3 is its own chunk;
 - if a section goes over ~1500 characters (half a page), it's split by paragraphs, **never mid-paragraph**.
 
-Every line of the document lands in some chunk: nothing is lost. Valentina's CV becomes **19 chunks**.
+Every line of the document lands in some chunk: nothing is lost. Alexis's CV becomes **19 chunks**.
 
 ## Piece 4 of 10: the frontmatter
 
@@ -187,13 +190,13 @@ make ingest
    |----------|-------|------:|--------------|
    | How much did Project Lumen speed up reconciliation? | Project Lumen | 0.65 | ✓ |
    | ¿Usó Kubernetes? | Infrastructure | 0.51 | ✓ |
-   | Has she worked with JavaScript? | profile § Summary | 0.50 | there's no right chunk |
-   | ¿Tiene experiencia en CRM? | skills § Data and messaging | 0.52 | ✗ (it was Integrations, with HubSpot) |
-   | What is her favourite football team? | profile § Contact | 0.41 | there's no right chunk |
+   | Has she worked with JavaScript? | profile § Summary | 0.52 | there's no right chunk |
+   | ¿Tiene experiencia en CRM? | skills § Data and messaging | 0.49 | ✗ (it was Integrations, with HubSpot) |
+   | What is her favourite football team? | profile § Contact | 0.43 | there's no right chunk |
 
    - **Scores are lower than in step 1.** A chunk has more words than a single sentence, and that dilutes similarity.
    - **The CRM trap shows up:** the HubSpot chunk isn't even in the top 3. Change "HubSpot" to "HubSpot (CRM)" in `kb.example/experience/northwind-payments.md`, re-ingest and look again.
-   - **JavaScript and Kubernetes are neck and neck:** 0.50 and 0.51. Kubernetes has an answer ("not in production") and JavaScript doesn't. **A threshold on the top-1 can't separate them.** Step 5 measures it and step 7 solves it.
+   - **JavaScript and Kubernetes are neck and neck:** 0.52 and 0.51. Kubernetes has an answer ("not in production") and JavaScript doesn't. **A threshold on the top-1 can't separate them.** Step 5 measures it and step 7 solves it.
 3. **Change `EMBED_MODEL`** to another model (for example `nomic-embed-text`, after `ollama pull` and adding it to `config/models.yaml`) and run `make ingest`. Read the error.
 
 ## Known limitations

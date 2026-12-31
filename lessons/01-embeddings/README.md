@@ -2,6 +2,9 @@
 
 🇪🇸 [Leer en español](README.es.md)
 
+> 🎬 **This lesson as a video** (4:11, in Spanish for now): _coming soon to YouTube._
+<!-- VIDEO: replace the line above with [![▶️ Step 1 · Embeddings (4:11)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 Every RAG starts here: turning text into numbers that can be compared. You saw the idea in the [fundamentals](../fundamentals/README.md); now you get your hands on it.
 
 ## What you'll learn
@@ -21,7 +24,7 @@ make embed TEXT="hola"
 ```
 model: bge-m3
 dimension: 1024
-first values: [+0.0094, +0.0229, -0.0431, +0.0009, -0.0314, ...]
+first values: [+0.0094, +0.0229, -0.0431, +0.0008, -0.0313, ...]
 ```
 
 That's an embedding: **1024 numbers** that represent the meaning of "hola". None of them means anything on its own; they're useful to compare with another text's.
@@ -104,11 +107,12 @@ They came from testing with a real CV:
 
 | A | B | Score | Risk |
 |---|---|------:|------|
-| Salesforce | CRM | 0.58 | **False refusal**: the tool and its category end up far apart. |
-| Java | JavaScript | 0.84 | **False positive**: similar names, different technologies. |
+| Salesforce | CRM | 0.52 | **False refusal**: the tool and its category end up far apart. |
+| Java | JavaScript | 0.63 | Single words: similar, but not that much. |
+| Experience with Java | Experience with JavaScript | **0.84** | **False positive**: inside a CV sentence, almost twins. |
 
 - **Salesforce vs CRM.** If your CV says "Salesforce" and someone asks "does he have CRM experience?", the chat may refuse something it knows. The fix is in how you write the CV: name the tool **and its category** ("Salesforce (CRM)").
-- **Java vs JavaScript.** For the embedding they're almost the same. We pick it up in step 6 (exact-word search) and solve it in step 7.
+- **Java vs JavaScript.** As single words they score 0.63, but in a CV sentence, with the shared context, they climb to 0.84: for the embedding they're almost the same. We pick it up in step 6 (exact-word search) and solve it in step 7.
 
 ---
 
@@ -155,7 +159,7 @@ With cosine, higher = more similar: 1 is "same direction" and 0 "unrelated". Sin
 
 <details><summary>Show answer</summary>
 
-Around 0.84: for the embedding they're almost the same. It's one of the traps the tutorial chases until step 7.
+Around 0.63. And if you put them in a CV sentence ("Experience with Java" vs "Experience with JavaScript"), it climbs to 0.84: the shared context makes them almost twins. It's one of the traps the tutorial chases until step 7.
 </details>
 
 **2. "Trabajé con AWS" vs "Nunca trabajé con AWS" gives 0.75. What does that tell you?**

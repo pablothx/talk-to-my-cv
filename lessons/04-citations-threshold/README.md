@@ -2,6 +2,9 @@
 
 🇪🇸 [Leer en español](README.es.md)
 
+> 🎬 **This lesson as a video** (4:43, in Spanish for now): _coming soon to YouTube._
+<!-- VIDEO: replace the line above with [![▶️ Step 4 · Citations and threshold (4:43)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+
 The chat answers now. In this step we do two things: every answer says **where it came from**, and if nothing is relevant, it refuses **without even calling the LLM**.
 
 ## What you'll learn
@@ -60,7 +63,7 @@ embedding_models:
     relevance_threshold: 0.42
 ```
 
-In this step we started at **0.45**, by eye: step 2's answerable questions scored between 0.51 and 0.65, and the football one 0.41. Step 5 calibrated it with data and it ended up at **0.42**.
+In this step we started at **0.45**, by eye: step 2's answerable questions scored between 0.51 and 0.65, and the football one 0.43. Step 5 calibrated it with data and it ended up at **0.42**.
 
 To try another value without editing the file:
 
@@ -90,12 +93,12 @@ make ask DEBUG=1 Q="¿Usó Kubernetes?"
 ```
 
 ```
-── retrieved (threshold 0.45; ✓ = sent to the LLM) ──
-  ✓ 0.514  experience/northwind-payments.md § Senior Backend Engineer > Infrastructure
-    0.431  profile.md § Summary
+── retrieved (threshold 0.42; ✓ = sent to the LLM) ──
+  ✓ 0.513  experience/northwind-payments.md § Senior Backend Engineer > Infrastructure
+  ✓ 0.446  profile.md § Summary
     ...
-── answer (10.4s, LLM called) ──
-No, nunca ha utilizado Kubernetes en producción. [...]
+── answer (3.4s, LLM called) ──
+No, la información no menciona que usó Kubernetes. La información específica indica que la equipo evaluó EKS en 2022 [...]
 
 Sources:
   - experience/northwind-payments.md § Senior Backend Engineer > Infrastructure
@@ -121,7 +124,7 @@ make check-04
 It checks that:
 - the Lumen question cites `Project Lumen`;
 - the stack question cites `skills.md`;
-- the football one is refused **without calling the LLM**, proven with a **spy** (a wrapper around the real model that records whether it was called);
+- an off-topic question ("What is the capital of France?") is refused **without calling the LLM**, proven with a **spy** (a wrapper around the real model that records whether it was called);
 - a Spanish question gets a Spanish answer.
 
 ### What was hard: language, and an LLM that isn't deterministic
@@ -148,13 +151,13 @@ A small model tends to answer in the context's language, and our context is in E
 1. **The JavaScript trap, now with citations.** Try `make ask DEBUG=1 Q="Has she worked with JavaScript?"`:
 
    ```
-   ── retrieved (threshold 0.45; ✓ = sent to the LLM) ──
-     ✓ 0.499  profile.md § Summary
+   ── retrieved (threshold 0.42; ✓ = sent to the LLM) ──
+     ✓ 0.520  profile.md § Summary
      ✓ 0.492  experience/brightcart.md § Backend Developer
-     ✓ 0.469  profile.md § Valentina Ríos
+     ✓ 0.473  profile.md § Contact
+     ✓ 0.471  profile.md § Alexis Koxo
      ✓ 0.456  experience/northwind-payments.md § Senior Backend Engineer > Infrastructure
-       0.449  profile.md § Contact
-   ── answer (3.3s, LLM called) ──
+   ── answer (0.5s, LLM called) ──
    No
 
    Sources:
@@ -162,11 +165,11 @@ A small model tends to answer in the context's language, and our context is in E
      ...
    ```
 
-   It's worse than in step 3: the hallucination ("No", when the CV says nothing about JavaScript) now **comes with 4 sources** and looks backed up.
+   It's worse than in step 3: the hallucination ("No", when the CV says nothing about JavaScript) now **comes with 5 sources** and looks backed up.
 
-   > **A citation is not a guarantee.** We cite what the LLM **read**. That doesn't prove what the LLM **claims**: none of those 4 chunks says she didn't use JavaScript. A citation tells you where to look, not that the answer is true.
+   > **A citation is not a guarantee.** We cite what the LLM **read**. That doesn't prove what the LLM **claims**: none of those 5 chunks says she didn't use JavaScript. A citation tells you where to look, not that the answer is true.
 
-2. **Move the threshold.** Try the JavaScript one with `RELEVANCE_THRESHOLD=0.5` (refuses without calling the LLM) and then "¿Usó Kubernetes?" with `RELEVANCE_THRESHOLD=0.52` (also refuses, and that one had an answer). That's the dilemma step 5 settles with data.
+2. **Move the threshold.** Try the JavaScript one with `RELEVANCE_THRESHOLD=0.53` (refuses without calling the LLM) and then "¿Usó Kubernetes?" with `RELEVANCE_THRESHOLD=0.52` (also refuses, and that one had an answer). That's the dilemma step 5 settles with data.
 
 3. **Try the language detector.** Ask a single off-topic word, like "Pizza?". It doesn't pass the gate, the detector can't tell the language, and the refusal comes in both. Then try "Netflix?": it barely passes the gate (0.474, against "Data and messaging"), so it calls the LLM, which refuses on its own, in English. A tech word looks like the CV even when it's unrelated.
 
@@ -185,7 +188,7 @@ Not by eye: it's measured. You write questions, mark which have an answer and wh
 
 The gate alone stops working, for two reasons:
 
-1. **There's always something similar.** If you ask "can Valentina cook?", among a million CVs there's a cook with a 0.80 chunk. It passes the gate, but it's someone else. You have to **filter by person first** (with the metadata), and only then search and gate.
+1. **There's always something similar.** If you ask "can Alexis cook?", among a million CVs there's a cook with a 0.80 chunk. It passes the gate, but it's someone else. You have to **filter by person first** (with the metadata), and only then search and gate.
 2. **One number doesn't fit all.** CVs from different fields score differently.
 
 The industry adds per-document-type thresholds, a **reranker** (a second, slower and more precise model that rereads the top 20 or 50 and gives a more reliable score) and checks before answering (step 7). The threshold works well only for a small, uniform document, like a CV.
@@ -220,7 +223,7 @@ No. Citations say what the LLM read, not that what it claims is in those chunks.
 
 <details><summary>Show answer</summary>
 
-It refuses without calling the LLM, because the best chunk scores 0.514. But that question had an answer ("not in production"). Raising the threshold refuses junk, but also good questions.
+It refuses without calling the LLM, because the best chunk scores 0.513. But that question had an answer ("not in production"). Raising the threshold refuses junk, but also good questions.
 </details>
 
 **5. Same question, `temperature=0`, fixed seed: once in English, once in Spanish. Is it a bug?**

@@ -73,7 +73,7 @@ def test_spanish_question_gets_a_spanish_answer(graph):
 def test_off_topic_question_is_refused_without_calling_the_llm(graph):
     calls_before = graph.chat.calls
 
-    result = graph("What is her favourite football team?")
+    result = graph("What is the capital of France?")
 
     assert result.refused
     assert graph.chat.calls == calls_before

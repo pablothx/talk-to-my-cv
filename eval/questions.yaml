@@ -1,4 +1,4 @@
-# Evaluation questions for kb.example/ (the fictional persona Valentina Ríos).
+# Evaluation questions for kb.example/ (the fictional persona Alexis Koxo).
 #
 # Seeded in step 2 with the planted facts and the deliberate traps; completed
 # in step 5. `make eval` runs it; tests/test_questions.py validates it.
