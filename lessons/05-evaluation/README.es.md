@@ -2,8 +2,7 @@
 
 🇬🇧 [Read in English](README.md)
 
-> 🎬 **Esta lección en video** (5:47): _muy pronto en YouTube._
-<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 5 · Evaluación (5:47)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+[![▶️ Paso 5 · Evaluación (5:47)](https://img.youtube.com/vi/bawGRRkXd90/maxresdefault.jpg)](https://youtu.be/bawGRRkXd90)
 
 Hasta acá probábamos "a mano": tres preguntas, parece que anda. En este paso medimos el chat con **números**, sobre 20 preguntas, y usamos esos números para elegir el umbral. Es lo que separa un experimento de un sistema en el que se puede confiar.
 

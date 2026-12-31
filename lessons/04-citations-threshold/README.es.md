@@ -2,8 +2,7 @@
 
 🇬🇧 [Read in English](README.md)
 
-> 🎬 **Esta lección en video** (4:43): _muy pronto en YouTube._
-<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 4 · Citas y umbral (4:43)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+[![▶️ Paso 4 · Citas y umbral (4:43)](https://img.youtube.com/vi/bjUDL1o3QlE/maxresdefault.jpg)](https://youtu.be/bjUDL1o3QlE)
 
 El chat ya responde. Ahora hacemos dos cosas: que cada respuesta diga **de dónde salió**, y que, si no hay nada relevante, rechace **sin siquiera llamar al LLM**.
 

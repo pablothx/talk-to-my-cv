@@ -2,8 +2,7 @@
 
 🇬🇧 [Read in English](README.md)
 
-> 🎬 **Esta lección en video** (5:17): _muy pronto en YouTube._
-<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 3 · Primer RAG (5:17)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+[![▶️ Paso 3 · Primer RAG (5:17)](https://img.youtube.com/vi/tnDEGW6oSmU/maxresdefault.jpg)](https://youtu.be/tnDEGW6oSmU)
 
 Ya tenemos el CV cortado y guardado. Ahora sumamos el LLM: buscamos los pedazos, se los pasamos con reglas claras y le pedimos que responda. Al final de este paso, el chat ya contesta.
 

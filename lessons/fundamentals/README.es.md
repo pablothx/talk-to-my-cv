@@ -2,8 +2,7 @@
 
 🇬🇧 [Read in English](README.md)
 
-> 🎬 **Esta lección en video** (6:43): _muy pronto en YouTube._
-<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Fundamentos (6:43)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+[![▶️ Fundamentos (6:43)](https://img.youtube.com/vi/7mrUVOkK2nw/maxresdefault.jpg)](https://youtu.be/7mrUVOkK2nw)
 
 Esta lección no tiene código. Son las ideas que necesitás para que todo lo demás tenga sentido, explicadas de a una pieza por vez y desde cero. Si nunca tocaste IA, empezá acá. Si ya sabés qué es un embedding, podés saltar al [paso 0](../00-setup/README.es.md).
 

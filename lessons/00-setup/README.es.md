@@ -2,8 +2,7 @@
 
 🇬🇧 [Read in English](README.md)
 
-> 🎬 **Esta lección en video** (4:29): _muy pronto en YouTube._
-<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 0 · Setup (4:29)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+[![▶️ Paso 0 · Setup (4:29)](https://img.youtube.com/vi/0biUGIDlV5w/maxresdefault.jpg)](https://youtu.be/0biUGIDlV5w)
 
 Antes de escribir una línea de RAG, dejamos la máquina lista y comprobamos con un solo comando que todo está en su lugar. Si no leíste los [fundamentos](../fundamentals/README.es.md), empezá por ahí.
 

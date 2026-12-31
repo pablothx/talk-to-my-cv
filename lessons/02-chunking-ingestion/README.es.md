@@ -2,8 +2,7 @@
 
 🇬🇧 [Read in English](README.md)
 
-> 🎬 **Esta lección en video** (5:28): _muy pronto en YouTube._
-<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 2 · Chunking e ingesta (5:28)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+[![▶️ Paso 2 · Chunking e ingesta (5:28)](https://img.youtube.com/vi/IKGYZj-O7kM/maxresdefault.jpg)](https://youtu.be/IKGYZj-O7kM)
 
 En este paso convertimos el CV en filas de una base de datos: cada fila es un pedazo con su texto, su origen y su embedding. Es la **ingesta**, y se corre una vez (y cada vez que cambia el CV).
 

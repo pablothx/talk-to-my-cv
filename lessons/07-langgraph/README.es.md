@@ -2,8 +2,7 @@
 
 🇬🇧 [Read in English](README.md)
 
-> 🎬 **Esta lección en video** (5:06): _muy pronto en YouTube._
-<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 7 · LangGraph y verificación (5:06)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+[![▶️ Paso 7 · LangGraph y verificación (5:06)](https://img.youtube.com/vi/GTKI3z_5ggQ/maxresdefault.jpg)](https://youtu.be/GTKI3z_5ggQ)
 
 El chat todavía cae en la trampa de JavaScript: responde "No" con citas, cuando el CV no dice nada. En este paso agregamos una **verificación** antes de responder, y reescribimos el flujo como un **grafo**. Acá entra, por primera vez, un framework: LangGraph.
 

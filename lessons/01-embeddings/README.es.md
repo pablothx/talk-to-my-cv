@@ -2,8 +2,7 @@
 
 🇬🇧 [Read in English](README.md)
 
-> 🎬 **Esta lección en video** (4:11): _muy pronto en YouTube._
-<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 1 · Embeddings (4:11)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+[![▶️ Paso 1 · Embeddings (4:11)](https://img.youtube.com/vi/63vi5y9Q6tU/maxresdefault.jpg)](https://youtu.be/63vi5y9Q6tU)
 
 Todo RAG empieza acá: convertir texto en números que se puedan comparar. En los [fundamentos](../fundamentals/README.es.md) viste la idea; ahora la tocás con las manos.
 

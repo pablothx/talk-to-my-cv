@@ -2,8 +2,7 @@
 
 🇬🇧 [Read in English](README.md)
 
-> 🎬 **Esta lección en video** (4:51): _muy pronto en YouTube._
-<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 8 · API y página web (4:51)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+[![▶️ Paso 8 · API y página web (4:51)](https://img.youtube.com/vi/XrBZRDDaUEU/maxresdefault.jpg)](https://youtu.be/XrBZRDDaUEU)
 
 Hasta acá el chat vivía en la terminal. En este paso lo convertimos en una **API HTTP** y una **página web**, y lo metemos en un contenedor. Con eso, cualquier otro programa (un bot de Slack, tu web personal) puede usarlo.
 

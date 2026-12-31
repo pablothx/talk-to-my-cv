@@ -2,8 +2,7 @@
 
 🇬🇧 [Read in English](README.md)
 
-> 🎬 **Esta lección en video** (5:11): _muy pronto en YouTube._
-<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Paso 6 · Búsqueda híbrida (5:11)](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+[![▶️ Paso 6 · Búsqueda híbrida (5:11)](https://img.youtube.com/vi/tBlW9u-VDXg/maxresdefault.jpg)](https://youtu.be/tBlW9u-VDXg)
 
 Hasta acá buscábamos solo por significado. En este paso sumamos la búsqueda por **palabras exactas**, la de toda la vida, y probamos combinar las dos. Con la eval del paso 5 vamos a ver si sirve, con números.
 

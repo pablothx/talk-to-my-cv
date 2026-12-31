@@ -4,8 +4,7 @@
 
 ### Acompañame en este camino para aprender RAG: desde cero, en tu compu y gratis.
 
-> 🎬 **Todo el RAG en 3 minutos** (el tour en video): _muy pronto en YouTube._
-<!-- VIDEO: reemplazar la línea de arriba por [![▶️ Todo el RAG en 3 minutos](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID) -->
+[![▶️ Todo el RAG en 3 minutos](https://img.youtube.com/vi/ZvjJlT6s9Dw/maxresdefault.jpg)](https://youtu.be/ZvjJlT6s9Dw)
 
 Vas a construir, paso a paso, un chat que responde preguntas sobre un CV, **dice de dónde sacó cada respuesta** y **se niega a inventar** lo que no sabe. Y en el camino vas a entender de verdad cómo funciona RAG, la técnica detrás de casi todos los asistentes de IA que usan datos propios.
 
