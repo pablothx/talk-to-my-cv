@@ -6,6 +6,8 @@
 
 [![▶️ Todo el RAG en 3 minutos](https://img.youtube.com/vi/ZvjJlT6s9Dw/maxresdefault.jpg)](https://youtu.be/ZvjJlT6s9Dw)
 
+🚀 ¿Primera vez? Mirá antes [**Empezá acá: qué es RAG y qué vamos a construir**](https://youtu.be/oSjtptAEVbg) (2 minutos).
+
 Vas a construir, paso a paso, un chat que responde preguntas sobre un CV, **dice de dónde sacó cada respuesta** y **se niega a inventar** lo que no sabe. Y en el camino vas a entender de verdad cómo funciona RAG, la técnica detrás de casi todos los asistentes de IA que usan datos propios.
 
 - 🆓 **Sin API keys, sin tarjeta, sin cuentas.** Todo corre en tu máquina.
